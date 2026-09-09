@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse Project — Arabic Jazz-Rock Fusion</title>
+  <meta name="description" content="Pulse Project — Gegründet von Yazan Alsabbagh, Hesham Hamra und Santino Scavelli. Hypnotische Fusion aus arabischem Maqam, zeitgenössischem Jazz und Progressive Rock.">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  
+  <!-- Curated Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body class="bg-[#06080d] text-[#e2e8f0] antialiased selection:bg-[#c89b7b] selection:text-black">
+
+  <!-- SUBTLE GEOMETRIC WATERMARK -->
+  <div class="fixed inset-0 pointer-events-none z-0 opacity-15 overflow-hidden">
+    <svg class="absolute top-10 right-[-10%] w-[600px] h-[600px] stroke-[#c89b7b] fill-none stroke-[0.5]" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45" />
+      <polygon points="50,5 95,50 50,95 5,50" />
+      <polygon points="18,18 82,18 82,82 18,82" />
+      <circle cx="50" cy="50" r="28" />
+    </svg>
+    <svg class="absolute bottom-20 left-[-8%] w-[500px] h-[500px] stroke-[#a65d44] fill-none stroke-[0.5]" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="40" />
+      <polygon points="50,10 85,50 50,90 15,50" />
+      <circle cx="50" cy="50" r="22" />
+    </svg>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-50 bg-[#06080d]/85 backdrop-blur-xl border-b border-white/[0.06] px-6 lg:px-12 py-5 transition-all">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      
+      <!-- OFFICIAL LOGO & PURE BRAND NAME -->
+      <a href="#hero" class="flex items-center gap-3.5 group">
+        <img src="./assets/images/pulse-project-logo.png" alt="Pulse Project Logo" class="w-9 h-9 object-contain mix-blend-screen group-hover:opacity-80 transition-opacity">
+        <span class="font-serif-title text-base sm:text-lg tracking-[0.25em] text-[#f1f5f9] group-hover:text-[#c89b7b] transition-colors">PULSE PROJECT</span>
+      </a>
+
+      <!-- EDITORIAL LINKS -->
+      <nav class="hidden md:flex items-center gap-8 text-[11px] font-medium tracking-[0.2em] text-[#94a3b8]">
+        <a href="#about" id="txt-navAbout" class="hover:text-[#c89b7b] transition-colors">ENSEMBLE</a>
+        <a href="#album" id="txt-navMusic" class="hover:text-[#c89b7b] transition-colors">KLANG & ALBUM</a>
+        <a href="#video" id="txt-navVideos" class="hover:text-[#c89b7b] transition-colors">VISUALS</a>
+        <a href="#stages" id="txt-navTour" class="hover:text-[#c89b7b] transition-colors">BÜHNEN</a>
+        <a href="#epk" id="txt-navEpk" class="hover:text-[#c89b7b] transition-colors text-slate-300">EPK / PRESSE</a>
+      </nav>
+
+      <!-- LANGUAGE & CONTACT -->
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-2 text-xs font-mono tracking-wider">
+          <button id="lang-de" onclick="setLanguage('de')" class="text-[#c89b7b] font-semibold transition">DE</button>
+          <span class="text-white/20">|</span>
+          <button id="lang-en" onclick="setLanguage('en')" class="text-slate-400 hover:text-slate-200 transition">EN</button>
+        </div>
+
+        <a href="#contact" id="txt-navContact" class="hidden sm:inline-block px-4 py-2 rounded border border-[#c89b7b]/30 hover:border-[#c89b7b] text-[#c89b7b] hover:text-white text-xs tracking-[0.15em] transition duration-300">
+          DIALOG
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="relative z-10 pt-16 pb-28 px-6 lg:px-12 bg-nocturne border-b border-white/[0.05]">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      
+      <!-- HERO TEXT -->
+      <div class="lg:col-span-7 space-y-8">
+        
+        <!-- CITIES OF ORIGIN -->
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-[1px] bg-[#c89b7b]"></span>
+          <span id="txt-heroIntro" class="text-xs font-mono uppercase tracking-[0.3em] text-[#c89b7b]">
+            Damaskus • Rom • Mannheim
+          </span>
+        </div>
+
+        <h1 id="txt-heroHeadline" class="font-serif-title text-3xl sm:text-5xl lg:text-[3.2rem] text-[#f8fafc] leading-[1.18] font-normal tracking-wide">
+          DIE HYPNOTISCHE KRAFT AUS MAQAM, JAZZ UND ROCK.
+        </h1>
+
+        <p id="txt-heroSubline" class="text-[#94a3b8] text-base sm:text-lg font-light leading-relaxed max-w-2xl font-sans">
+          Pulse Project verbindet traditionelle arabische Maqamat mit der rhythmischen Wucht, Reibung und Virtuosität von zeitgenössischem Jazz und Progressive Rock.
+        </p>
+
+        <!-- FLOATING AUDIO TRIGGER -->
+        <div class="p-4 rounded-xl bg-surface-glass border border-white/[0.06] flex items-center justify-between max-w-xl">
+          <div class="flex items-center gap-4">
+            <button onclick="toggleAudio()" id="audio-toggle-btn" class="w-10 h-10 rounded-full bg-[#c89b7b]/10 border border-[#c89b7b]/30 text-[#c89b7b] hover:bg-[#c89b7b] hover:text-black flex items-center justify-center transition">
+              <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <div>
+              <span id="txt-heroAudioTitle" class="text-xs font-medium text-white block">Byat on Fire — Live Session Preview</span>
+              <span id="txt-heroAudioDesc" class="text-[11px] font-mono text-[#8e9cae]">Arabischer Maqam trifft auf druckvollen Jazz-Rock Groove</span>
+            </div>
+          </div>
+          <div class="flex items-end gap-1 h-5 px-2">
+            <span class="eq-bar h-1"></span>
+            <span class="eq-bar h-3"></span>
+            <span class="eq-bar h-2"></span>
+            <span class="eq-bar h-4"></span>
+          </div>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="pt-2 flex flex-wrap items-center gap-5">
+          <a href="#album" id="txt-heroBtnDiscover" class="px-6 py-3.5 rounded bg-[#c89b7b] hover:bg-[#dfbfa8] text-[#06080d] font-semibold text-xs tracking-[0.18em] uppercase transition duration-300">
+            Das Album
+          </a>
+          <a href="#about" id="txt-heroBtnAbout" class="px-6 py-3.5 rounded border border-white/15 hover:border-white/40 text-slate-300 hover:text-white text-xs tracking-[0.18em] uppercase transition duration-300">
+            Über die Band
+          </a>
+        </div>
+
+      </div>
+
+      <!-- HERO ALBUM PRESENTATION -->
+      <div class="lg:col-span-5">
+        <div class="bg-surface-glass p-6 sm:p-8 rounded-2xl relative shadow-2xl">
+          
+          <div class="aspect-square w-full rounded-xl overflow-hidden relative group bg-black/60 border border-white/[0.08]">
+            <img src="./assets/images/cover-1-amber-arch.jpg" alt="Pulse Project Debut Album" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#06080d]/95 via-transparent to-transparent flex items-end p-6">
+              <div>
+                <span id="txt-albumBadge" class="text-[10px] font-mono tracking-[0.25em] text-[#c89b7b] uppercase block">Debüt-Album • In Produktion</span>
+                <h3 class="font-serif-title text-xl text-white mt-1">Pulse Project</h3>
+                <p id="txt-albumSponsorship" class="text-xs text-[#8e9cae] mt-0.5">Gefördert durch Kulturstipendium 2024/2025</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center justify-between text-xs font-mono">
+            <span id="txt-albumRelease" class="text-[#8e9cae]">Release: Demnächst</span>
+            <a href="#album" id="txt-albumTracklistLink" class="text-[#c89b7b] hover:underline">Tracklist & Klangprobe →</a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MANIFESTO & PRESTIGE CITATION -->
+  <section class="py-20 px-6 lg:px-12 border-b border-white/[0.05] bg-[#070a10]">
+    <div class="max-w-5xl mx-auto text-center space-y-8">
+      
+      <div class="flex justify-center">
+        <svg class="w-10 h-10 stroke-[#c89b7b]/40 fill-none stroke-[1]" viewBox="0 0 100 100">
+          <path d="M20,90 L20,50 C20,20 50,10 50,10 C50,10 80,20 80,50 L80,90" />
+          <path d="M35,90 L35,55 C35,35 50,30 50,30 C50,30 65,35 65,55 L65,90" />
+        </svg>
+      </div>
+
+      <blockquote class="font-quote text-2xl sm:text-3xl lg:text-4xl text-[#f1f5f9] font-light leading-relaxed italic max-w-4xl mx-auto" id="txt-manifestoQuote">
+        »Musik kennt keine Grenzen, sondern nur Begegnungen. In jedem Takt suchen wir das Ungehörte zwischen Damaskus, Rom und Mannheim.«
+      </blockquote>
+      
+      <!-- Attributed purely to Pulse Project -->
+      <p class="text-xs font-mono tracking-[0.25em] text-[#c89b7b] uppercase" id="txt-manifestoAuthor">
+        Pulse Project
+      </p>
+
+      <!-- PRESTIGE STAGES -->
+      <div class="pt-8 border-t border-white/[0.06] flex flex-wrap justify-center items-center gap-8 text-xs font-mono text-[#8e9cae]">
+        <span class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#c89b7b]"></span>
+          Elbphilharmonie Hamburg
+        </span>
+        <span class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#c89b7b]"></span>
+          Jazz Open Stuttgart
+        </span>
+        <span class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#c89b7b]"></span>
+          Alte Feuerwache Mannheim
+        </span>
+        <span class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#c89b7b]"></span>
+          Völklinger Hütten Jazz
+        </span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ENSEMBLE & STORY SECTION -->
+  <section id="about" class="py-28 px-6 lg:px-12 border-b border-white/[0.05] bg-[#06080d]">
+    <div class="max-w-7xl mx-auto space-y-24">
+      
+      <!-- EDITORIAL BIOGRAPHY -->
+      <div class="max-w-4xl mx-auto text-center space-y-6">
+        <div class="flex items-center justify-center gap-3">
+          <span class="w-6 h-[1px] bg-[#c89b7b]"></span>
+          <span id="txt-sectionOrigins" class="text-xs font-mono uppercase tracking-[0.25em] text-[#c89b7b]">Gründung & Klangidentität</span>
+          <span class="w-6 h-[1px] bg-[#c89b7b]"></span>
+        </div>
+
+        <h2 id="txt-sectionBioTitle" class="font-serif-title text-3xl sm:text-4xl text-[#f1f5f9] tracking-wide">
+          DIE GESCHICHTE EINER BEGEGNUNG
+        </h2>
+
+        <p class="text-lg sm:text-xl text-[#dfbfa8] font-quote italic leading-relaxed" id="txt-bioLead">
+          Gegründet von Klarinettist Yazan Alsabbagh, Oud-Virtuose Hesham Hamra und Schlagzeuger Santino Scavelli, formiert sich Pulse Project zu einem einzigartigen Klangkörper an der Schnittstelle von arabischer Tradition, Jazz-Harmonik und druckvollem Rock.
+        </p>
+
+        <div class="space-y-4 text-sm text-[#94a3b8] leading-relaxed font-sans max-w-3xl mx-auto">
+          <p id="txt-bioText1">
+            Ihre Konzertstationen führen von renommierten Jazzclubs bis zu herausragenden Konzertbühnen wie der Elbphilharmonie Hamburg, den Jazz Open Stuttgart, dem Barockschloss und der Alten Feuerwache Mannheim.
+          </p>
+          <p id="txt-bioText2">
+            Gemeinsam mit Bassist Simon Zauels und Gitarrist Julius Imhäuser verdichtet das Quintett komplexe Unisono-Läufe, mikrotonale Melodiebögen und energiegeladene Rock-Grooves zu einem unverwechselbaren Live-Erlebnis.
+          </p>
+        </div>
+      </div>
+
+      <!-- VISUAL ARCHIVE: ALL 6 BAND PHOTOS WITH PROFOUND LITERARY QUOTES ON CULTURAL ENCOUNTER -->
+      <div class="space-y-12">
+        <div class="flex items-center justify-between border-b border-white/[0.06] pb-4">
+          <h3 id="txt-sectionGalleryTitle" class="font-serif-title text-xl text-[#f1f5f9] tracking-wider">VISUELLES ARCHIV</h3>
+          <span id="txt-sectionGalleryHint" class="text-xs font-mono text-[#8e9cae]">Klick auf ein Bild für Vollbildansicht</span>
+        </div>
+
+        <!-- 1. FEATURED HERO PHOTO: BAND GRITTY (GOETHE QUOTE) -->
+        <div class="bg-surface-glass p-4 sm:p-6 rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 group">
+          <div class="relative overflow-hidden rounded-xl cursor-pointer" onclick="openLightbox(0)">
+            <img src="./assets/images/band-gritty.jpg" alt="Pulse Project — Ensemble Porträt" class="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-[1.01]">
+            <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <span class="px-4 py-2 rounded-full bg-black/70 backdrop-blur-md border border-[#c89b7b]/50 text-xs font-mono text-white flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#c89b7b]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                Großansicht öffnen
+              </span>
+            </div>
+          </div>
+          <!-- PROFOUND QUOTE CAPTION -->
+          <div class="mt-5 pt-4 border-t border-white/[0.06] flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <span id="gallery-title-0" class="font-serif-title text-[#f1f5f9] text-sm tracking-wide shrink-0">Johann Wolfgang von Goethe — »West-östlicher Divan«</span>
+            <p id="gallery-desc-0" class="font-quote text-base sm:text-lg text-[#dfbfa8] italic md:text-right">»Wer sich selbst und andre kennt, wird auch hier erkennen: Orient und Okzident sind nicht mehr zu trennen.«</p>
+          </div>
+        </div>
+
+        <!-- 2. TWO COLOR ATMOSPHERIC PHOTOS (ADONIS & BARENBOIM QUOTES) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          
+          <!-- PHOTO 1: NATURE (ADONIS QUOTE) -->
+          <div class="bg-surface-glass p-4 sm:p-5 rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 group flex flex-col justify-between">
+            <div>
+              <div class="relative overflow-hidden rounded-xl cursor-pointer" onclick="openLightbox(1)">
+                <img src="./assets/images/band-nature.jpg" alt="Pulse Project — Organische Klangwelten" class="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-[1.01]">
+                <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <span class="px-4 py-2 rounded-full bg-black/70 backdrop-blur-md border border-[#c89b7b]/50 text-xs font-mono text-white flex items-center gap-2">
+                    <svg class="w-4 h-4 text-[#c89b7b]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Großansicht öffnen
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/[0.06] space-y-1.5">
+              <span id="gallery-title-1" class="font-serif-title text-[#f1f5f9] text-xs tracking-wider block">Adonis — Syrischer Dichter & Philosoph</span>
+              <p id="gallery-desc-1" class="font-quote text-sm text-[#dfbfa8] italic leading-relaxed">»Die Begegnung mit dem Anderen ist kein Verlust des Eigenen, sondern die Entdeckung einer tieferen Dimension unseres Seins.«</p>
+            </div>
+          </div>
+
+          <!-- PHOTO 2: INDUSTRIAL (ITALO CALVINO QUOTE) -->
+          <div class="bg-surface-glass p-4 sm:p-5 rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 group flex flex-col justify-between">
+            <div>
+              <div class="relative overflow-hidden rounded-xl cursor-pointer" onclick="openLightbox(2)">
+                <img src="./assets/images/band-industrial.jpg" alt="Pulse Project — Industriekulisse Quadratestadt" class="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-[1.01]">
+                <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <span class="px-4 py-2 rounded-full bg-black/70 backdrop-blur-md border border-[#c89b7b]/50 text-xs font-mono text-white flex items-center gap-2">
+                    <svg class="w-4 h-4 text-[#c89b7b]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Großansicht öffnen
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/[0.06] space-y-1.5">
+              <span id="gallery-title-2" class="font-serif-title text-[#f1f5f9] text-xs tracking-wider block">Italo Calvino — Italienischer Schriftsteller & Denker</span>
+              <p id="gallery-desc-2" class="font-quote text-sm text-[#dfbfa8] italic leading-relaxed">»Das Zusammentreffen verschiedener Welten erweitert das Unsichtbare in uns: Erst in der Begegnung mit dem Anderen erwacht der Klang zu seiner wahren Tiefe.«</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 3. THREE BLACK & WHITE PERSPECTIVES (ECO, GIBRAN & BRANDT QUOTES) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- PHOTO 3: BW TRACKS (UMBERTO ECO) -->
+          <div class="bg-surface-glass p-4 rounded-xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 group flex flex-col justify-between">
+            <div class="relative overflow-hidden rounded-lg cursor-pointer aspect-[4/3] bg-black/40" onclick="openLightbox(3)">
+              <img src="./assets/images/band-bw-tracks.jpg" alt="Pulse Project — Rheinufer & Gleise" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+              <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="p-2 rounded-full bg-black/70 backdrop-blur-md border border-[#c89b7b]/50 text-white">
+                  <svg class="w-4 h-4 text-[#c89b7b]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                </span>
+              </div>
+            </div>
+            <div class="mt-3.5 space-y-1">
+              <span id="gallery-title-3" class="font-serif-title text-[#f1f5f9] text-xs tracking-wider block">Umberto Eco — Italien</span>
+              <p id="gallery-desc-3" class="font-quote text-xs text-[#dfbfa8] italic leading-relaxed">»Begegnung bedeutet, den Reichtum des Anderen anzunehmen. Musik ist das einzige Idiom, das alle Grenzen ohne Übersetzung überwindet.«</p>
+            </div>
+          </div>
+
+          <!-- PHOTO 4: BW SKY (KAHLIL GIBRAN) -->
+          <div class="bg-surface-glass p-4 rounded-xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 group flex flex-col justify-between">
+            <div class="relative overflow-hidden rounded-lg cursor-pointer aspect-[4/3] bg-black/40" onclick="openLightbox(4)">
+              <img src="./assets/images/band-bw-sky.jpg" alt="Pulse Project — Klangperspektive" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+              <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="p-2 rounded-full bg-black/70 backdrop-blur-md border border-[#c89b7b]/50 text-white">
+                  <svg class="w-4 h-4 text-[#c89b7b]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                </span>
+              </div>
+            </div>
+            <div class="mt-3.5 space-y-1">
+              <span id="gallery-title-4" class="font-serif-title text-[#f1f5f9] text-xs tracking-wider block">Kahlil Gibran — Stimme der Levante</span>
+              <p id="gallery-desc-4" class="font-quote text-xs text-[#dfbfa8] italic leading-relaxed">»Musik ist die universelle Sprache des Geistes. Sie öffnet das Geheimnis des Lebens, stiftet Frieden und löst jeden Zwiespalt auf.«</p>
+            </div>
+          </div>
+
+          <!-- PHOTO 5: BW GRAVEL (WILLY BRANDT) -->
+          <div class="bg-surface-glass p-4 rounded-xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 group flex flex-col justify-between">
+            <div class="relative overflow-hidden rounded-lg cursor-pointer aspect-[4/3] bg-black/40" onclick="openLightbox(5)">
+              <img src="./assets/images/band-bw-gravel.jpg" alt="Pulse Project — Urbane Textur" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+              <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="p-2 rounded-full bg-black/70 backdrop-blur-md border border-[#c89b7b]/50 text-white">
+                  <svg class="w-4 h-4 text-[#c89b7b]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                </span>
+              </div>
+            </div>
+            <div class="mt-3.5 space-y-1">
+              <span id="gallery-title-5" class="font-serif-title text-[#f1f5f9] text-xs tracking-wider block">Willy Brandt — Friedensnobelpreisträger</span>
+              <p id="gallery-desc-5" class="font-quote text-xs text-[#dfbfa8] italic leading-relaxed">»Der Dialog zwischen verschiedenen Kulturen ist kein Zugeständnis, sondern das lebensnotwendige Fundament für eine gemeinsame Zukunft.«</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DAS QUINTETT: 5 CLEAN MUSICIAN PROFILES (NO FLOATING BADGES, MINIMAL ZOOM FOR SANTINO, ACCURATE SIMON/JULIUS) -->
+      <div class="space-y-12">
+        <div class="flex items-center justify-between border-b border-white/[0.06] pb-4">
+          <div>
+            <h3 id="txt-sectionQuintetTitle" class="font-serif-title text-xl text-[#f1f5f9] tracking-wider">DAS QUINTETT</h3>
+            <p id="txt-sectionQuintetSub" class="text-xs text-[#8e9cae] mt-0.5">Fünf Musiker, drei Wurzeln, ein unverwechselbarer Puls</p>
+          </div>
+          <span class="text-xs font-mono text-[#c89b7b] bg-[#c89b7b]/10 border border-[#c89b7b]/20 px-3 py-1 rounded">5 Musiker</span>
+        </div>
+
+        <!-- ROW 1: THE FOUNDING TRIO (YAZAN, HESHAM, SANTINO) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- 1: YAZAN ALSABBAGH -->
+          <div class="bg-surface-glass rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 overflow-hidden flex flex-col group">
+            <div class="relative aspect-[3/4] overflow-hidden bg-black/60 border-b border-white/[0.06]">
+              <img src="./assets/images/members/yazan.jpg" alt="Yazan Alsabbagh" class="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 group-hover:grayscale-0 transition duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0c1018] via-transparent to-transparent opacity-80"></div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span id="txt-yazanRole" class="text-[10px] font-mono text-[#c89b7b] uppercase tracking-wider block">Klarinette / Komposition</span>
+                <h4 class="font-serif-title text-xl text-white mt-1">Yazan Alsabbagh</h4>
+                <p id="txt-yazanOrigin" class="text-xs text-[#8e9cae] mt-1 font-sans flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#c89b7b]/60"></span>
+                  Damaskus • Berlin
+                </p>
+                <p id="txt-yazanBio" class="text-xs text-[#94a3b8] font-sans leading-relaxed mt-4 pt-4 border-t border-white/[0.06]">
+                  Geboren in Damaskus, studierte Yazan Alsabbagh klassische Klarinette am renommierten High Institute of Music sowie an der Barenboim-Said-Akademie in Berlin. Als virtuoser Instrumentalist und Hauptkomponist von Pulse Project übersetzt er die mikrotonalen Feinheiten arabischer Maqamat in die harmonische Sprache des zeitgenössischen Jazz. Seine Konzertreisen führten ihn unter anderem in den Pierre Boulez Saal und die Elbphilharmonie Hamburg.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2: HESHAM HAMRA -->
+          <div class="bg-surface-glass rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 overflow-hidden flex flex-col group">
+            <div class="relative aspect-[3/4] overflow-hidden bg-black/60 border-b border-white/[0.06]">
+              <img src="./assets/images/members/hesham.jpg" alt="Hesham Hamra" class="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 group-hover:grayscale-0 transition duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0c1018] via-transparent to-transparent opacity-80"></div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span id="txt-heshamRole" class="text-[10px] font-mono text-[#c89b7b] uppercase tracking-wider block">Oud (Kurzhalslaute)</span>
+                <h4 class="font-serif-title text-xl text-white mt-1">Hesham Hamra</h4>
+                <p id="txt-heshamOrigin" class="text-xs text-[#8e9cae] mt-1 font-sans flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#c89b7b]/60"></span>
+                  Damaskus • Mannheim
+                </p>
+                <p id="txt-heshamBio" class="text-xs text-[#94a3b8] font-sans leading-relaxed mt-4 pt-4 border-t border-white/[0.06]">
+                  Hesham Hamra zählt zu den profiliertesten Oud-Solisten der europäischen Crossover-Szene und absolvierte sein Weltmusik-Studium an der Popakademie Baden-Württemberg. Neben Pulse Project komponiert und arrangiert er für Spitzenorchester wie die Deutsche Staatsphilharmonie Rheinland-Pfalz und prägt Ensembles wie Colourage. Sein Spiel verbindet traditionsreiche Taqsim-Improvisationskunst mit orchestraler Weite und moderner Harmonik.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3: SANTINO SCAVELLI (MINIMALLY ZOOMED IN SCALE) -->
+          <div class="bg-surface-glass rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 overflow-hidden flex flex-col group">
+            <div class="relative aspect-[3/4] overflow-hidden bg-black/60 border-b border-white/[0.06]">
+              <img src="./assets/images/members/santino.jpg" alt="Santino Scavelli" class="w-full h-full object-cover object-top filter grayscale contrast-105 scale-[1.09] origin-top group-hover:scale-[1.14] group-hover:grayscale-0 transition duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0c1018] via-transparent to-transparent opacity-80"></div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span id="txt-santinoRole" class="text-[10px] font-mono text-[#c89b7b] uppercase tracking-wider block">Drums & Perkussion</span>
+                <h4 class="font-serif-title text-xl text-white mt-1">Santino Scavelli</h4>
+                <p id="txt-santinoOrigin" class="text-xs text-[#8e9cae] mt-1 font-sans flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#c89b7b]/60"></span>
+                  Italien • Mannheim
+                </p>
+                <p id="txt-santinoBio" class="text-xs text-[#94a3b8] font-sans leading-relaxed mt-4 pt-4 border-t border-white/[0.06]">
+                  Santino Scavelli ist ein wegweisender Hybrid-Drummer und Multiperkussionist mit Studien an der Popakademie Baden-Württemberg sowie der HfM Trossingen. Als musikalischer Leiter am Nationaltheater Mannheim und profilierter Studiomusiker verschmilzt er traditionelle orientalische Perkussion (Darbuka, Rahmentrommeln) organisch mit kraftvollem Schlagzeugspiel. In Pulse Project treibt er das rhythmische Fundament zwischen arabischen Iqa'at-Metren und treibendem Rock-Groove an.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ROW 2: HARMONIC & RHYTHMIC ANCHORS (SIMON & JULIUS) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          
+          <!-- 4: SIMON ZAUELS (CORRECT PHOTO) -->
+          <div class="bg-surface-glass rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 overflow-hidden flex flex-col group">
+            <div class="relative aspect-[3/4] overflow-hidden bg-black/60 border-b border-white/[0.06]">
+              <img src="./assets/images/members/simon.jpg" alt="Simon Zauels" class="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 group-hover:grayscale-0 transition duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0c1018] via-transparent to-transparent opacity-80"></div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span id="txt-simonRole" class="text-[10px] font-mono text-[#c89b7b] uppercase tracking-wider block">E-Bass</span>
+                <h4 class="font-serif-title text-xl text-white mt-1">Simon Zauels</h4>
+                <p id="txt-simonOrigin" class="text-xs text-[#8e9cae] mt-1 font-sans flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#c89b7b]/60"></span>
+                  Bonn • Mannheim
+                </p>
+                <p id="txt-simonBio" class="text-xs text-[#94a3b8] font-sans leading-relaxed mt-4 pt-4 border-t border-white/[0.06]">
+                  Simon Zauels schloss seinen Jazz-Master an der Hochschule für Musik und Darstellende Kunst Mannheim mit Bestnote ab und lehrt dort heute selbst als Dozent für Jazz-Bass. Als Bandleader seines Ensembles Sameka (Finalist der Leverkusener Jazztage) tourte er weltweit von Usbekistan bis zum North Sea Jazz Festival. Mit seinem virtuosen Spiel auf 5- und 6-saitigen Bässen stiftet er das tragende, harmonisch facettenreiche Groove-Fundament des Quintetts.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5: JULIUS IMHÄUSER (CORRECT PHOTO) -->
+          <div class="bg-surface-glass rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 overflow-hidden flex flex-col group">
+            <div class="relative aspect-[3/4] overflow-hidden bg-black/60 border-b border-white/[0.06]">
+              <img src="./assets/images/members/julius.jpg" alt="Julius Imhäuser" class="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 group-hover:grayscale-0 transition duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0c1018] via-transparent to-transparent opacity-80"></div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span id="txt-juliusRole" class="text-[10px] font-mono text-[#c89b7b] uppercase tracking-wider block">E-Gitarre</span>
+                <h4 class="font-serif-title text-xl text-white mt-1">Julius Imhäuser</h4>
+                <p id="txt-juliusOrigin" class="text-xs text-[#8e9cae] mt-1 font-sans flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#c89b7b]/60"></span>
+                  Rhein-Main / Aschaffenburg
+                </p>
+                <p id="txt-juliusBio" class="text-xs text-[#94a3b8] font-sans leading-relaxed mt-4 pt-4 border-t border-white/[0.06]">
+                  Julius Imhäuser studierte an der Popakademie Baden-Württemberg und hat sich als einer der versiertesten Funk- und Fusion-Gitarristen seiner Generation international profiliert. Bekannt durch die Formation Funky Times sowie als gefragter Demonstrator für Premium-Gitarrenmarken (u.a. LsL Instruments), besticht er durch messerscharfe Rhythmik. Bei Pulse Project spannt er den Bogen von schwebenden Klangtexturen bis hin zu schneidenden, virtuosen Rock-Soli.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SOUND & ALBUM SHOWCASE -->
+  <section id="album" class="py-28 px-6 lg:px-12 border-b border-white/[0.05] bg-[#070a10]">
+    <div class="max-w-7xl mx-auto space-y-16">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-6 h-[1px] bg-[#c89b7b]"></span>
+            <span id="txt-albumHeader" class="text-xs font-mono uppercase tracking-[0.25em] text-[#c89b7b]">Diskographie & Aufnahmen</span>
+          </div>
+          <h2 class="font-serif-title text-3xl sm:text-4xl text-[#f1f5f9] tracking-wide" id="txt-albumTitle">
+            DAS DEBÜT-ALBUM
+          </h2>
+        </div>
+        <p class="text-sm text-[#8e9cae] max-w-md font-sans" id="txt-albumDesc">
+          Gefördert durch ein Kulturstipendium entsteht derzeit das erste umfassende Studio- und Live-Album von Pulse Project.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- ALBUM SLEEVE & ARTWORK -->
+        <div class="lg:col-span-5">
+          <div class="relative group">
+            <div class="aspect-square rounded-xl overflow-hidden border border-white/[0.08] shadow-2xl relative z-10 bg-black">
+              <img src="./assets/images/cover-1-amber-arch.jpg" alt="Debut Album Cover" class="w-full h-full object-cover">
+            </div>
+            <div class="absolute -right-6 top-6 bottom-6 w-24 bg-[#0d121c] rounded-full border border-white/[0.06] -z-0 blur-sm opacity-60"></div>
+          </div>
+        </div>
+
+        <!-- REFINED AUDIO INTERFACE -->
+        <div class="lg:col-span-7 bg-surface-glass p-8 rounded-2xl border border-white/[0.06] space-y-6">
+          
+          <div class="flex items-start justify-between border-b border-white/[0.06] pb-6">
+            <div>
+              <span class="text-[10px] font-mono text-[#c89b7b] uppercase tracking-[0.2em]" id="now-playing-desc">Live Master Session • Arabic Maqam Crossover</span>
+              <h3 class="font-serif-title text-2xl text-white mt-1" id="now-playing-title">Byat on Fire</h3>
+              <span class="text-xs text-[#8e9cae] font-sans">Komposition: Yazan Alsabbagh</span>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono text-[#c89b7b] block" id="audio-time">0:00</span>
+              <span class="text-[10px] font-mono text-[#8e9cae]" id="now-playing-total">4:45</span>
+            </div>
+          </div>
+
+          <!-- AUDIO PROGRESS -->
+          <div>
+            <div class="w-full bg-white/[0.06] h-1.5 rounded-full overflow-hidden cursor-pointer" onclick="notifyToast('Position gewählt.')">
+              <div id="audio-bar" class="bg-[#c89b7b] h-full w-[18%] transition-all"></div>
+            </div>
+          </div>
+
+          <!-- TRACKLIST -->
+          <div class="space-y-2 pt-2">
+            <span class="text-[10px] font-mono uppercase tracking-[0.25em] text-[#8e9cae] block mb-3" id="txt-tracklistTitle">Kuratierte Auszüge:</span>
+            
+            <div onclick="selectAudioTrack('Byat on Fire', '4:45', 'Live Master Session')" class="p-3.5 rounded bg-white/[0.02] hover:bg-white/[0.06] border border-transparent hover:border-[#c89b7b]/30 transition cursor-pointer flex items-center justify-between text-xs group">
+              <div class="flex items-center gap-4">
+                <span class="font-mono text-[#c89b7b]">01</span>
+                <span class="text-white group-hover:text-[#c89b7b] transition">Byat on Fire</span>
+              </div>
+              <span class="font-mono text-[#8e9cae]">4:45</span>
+            </div>
+
+            <div onclick="selectAudioTrack('Maqam in Motion', '5:20', 'Studio Recording')" class="p-3.5 rounded bg-white/[0.02] hover:bg-white/[0.06] border border-transparent hover:border-[#c89b7b]/30 transition cursor-pointer flex items-center justify-between text-xs group">
+              <div class="flex items-center gap-4">
+                <span class="font-mono text-slate-500 group-hover:text-[#c89b7b]">02</span>
+                <span class="text-white group-hover:text-[#c89b7b] transition">Maqam in Motion</span>
+              </div>
+              <span class="font-mono text-[#8e9cae]">5:20</span>
+            </div>
+
+            <div onclick="selectAudioTrack('Transit Mannheim', '6:12', 'Album Arrangement')" class="p-3.5 rounded bg-white/[0.02] hover:bg-white/[0.06] border border-transparent hover:border-[#c89b7b]/30 transition cursor-pointer flex items-center justify-between text-xs group">
+              <div class="flex items-center gap-4">
+                <span class="font-mono text-slate-500 group-hover:text-[#c89b7b]">03</span>
+                <span class="text-white group-hover:text-[#c89b7b] transition">Transit Mannheim</span>
+              </div>
+              <span class="font-mono text-[#8e9cae]">6:12</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MOVING IMAGE / CINEMATIC VIDEO STAGE -->
+  <section id="video" class="py-28 px-6 lg:px-12 border-b border-white/[0.05] bg-[#06080d]">
+    <div class="max-w-7xl mx-auto space-y-12">
+      
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-6 h-[1px] bg-[#c89b7b]"></span>
+            <span id="txt-videoHeader" class="text-xs font-mono uppercase tracking-[0.25em] text-[#c89b7b]">Konzertfilme & Live-Sessions</span>
+          </div>
+          <h2 class="font-serif-title text-3xl sm:text-4xl text-[#f1f5f9] tracking-wide" id="txt-videoTitle">
+            BEWEGTES BILD
+          </h2>
+        </div>
+        <span class="text-xs font-mono text-[#8e9cae]" id="txt-videoSubtitle">Live-Performance in 4K</span>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-white/[0.08] shadow-2xl relative group bg-black cursor-pointer" onclick="notifyToast('Konzertfilm wird geladen.')">
+        <div class="aspect-[21/9] sm:aspect-video w-full relative">
+          <img src="./assets/images/band-gritty.jpg" alt="Pulse Project Film" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#06080d] via-black/30 to-transparent"></div>
+          
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-16 h-16 rounded-full border border-white/40 bg-black/40 backdrop-blur-md flex items-center justify-center text-white group-hover:scale-110 group-hover:border-[#c89b7b] group-hover:text-[#c89b7b] transition duration-300">
+              <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+
+          <div class="absolute bottom-8 left-8 right-8 flex items-end justify-between">
+            <div>
+              <span id="txt-videoFilmBadge" class="text-[10px] font-mono uppercase tracking-[0.25em] text-[#c89b7b] block">Live Concert Film</span>
+              <h3 class="font-serif-title text-2xl sm:text-3xl text-white mt-1">Pulse Project — »Byat on Fire«</h3>
+            </div>
+            <span class="text-xs font-mono text-slate-400 bg-black/60 px-3 py-1.5 rounded border border-white/10">YouTube 4K</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STAGES & TOUR ARCHIVE -->
+  <section id="stages" class="py-28 px-6 lg:px-12 border-b border-white/[0.05] bg-[#070a10]">
+    <div class="max-w-7xl mx-auto space-y-12">
+      
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-6 h-[1px] bg-[#c89b7b]"></span>
+            <span id="txt-stagesHeader" class="text-xs font-mono uppercase tracking-[0.25em] text-[#c89b7b]">Konzerte & Stationen</span>
+          </div>
+          <h2 class="font-serif-title text-3xl sm:text-4xl text-[#f1f5f9] tracking-wide" id="txt-stagesTitle">
+            BÜHNEN & STATIONEN
+          </h2>
+        </div>
+        <p class="text-xs font-mono text-[#8e9cae]" id="txt-stagesSubtitle">Ausgewählte Meilensteine und anstehende Spielzeiten.</p>
+      </div>
+
+      <div class="divide-y divide-white/[0.06] border-y border-white/[0.06]">
+        
+        <div class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-6">
+            <span id="txt-stagesSeason" class="font-mono text-xs text-[#c89b7b] w-20">2025 / 2026</span>
+            <div>
+              <h4 id="txt-stagesCurrentTitle" class="font-serif-title text-lg text-white">Album Release & Festival-Saison</h4>
+              <span id="txt-stagesCurrentLoc" class="text-xs text-[#8e9cae]">Deutschland & International</span>
+            </div>
+          </div>
+          <a href="#contact" id="txt-stagesInquire" class="text-xs font-mono text-[#c89b7b] hover:underline">Anfragen für Spielzeit →</a>
+        </div>
+
+        <div class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 opacity-75">
+          <div class="flex items-center gap-6">
+            <span class="font-mono text-xs text-slate-500 w-20">ARCHIV</span>
+            <div>
+              <h4 class="font-serif-title text-lg text-slate-200">Elbphilharmonie Hamburg</h4>
+              <span class="text-xs text-[#8e9cae]">Großer Saal / Festival Presentation</span>
+            </div>
+          </div>
+          <span id="txt-stagesSoldOut" class="text-xs font-mono text-slate-500">Ausverkauft</span>
+        </div>
+
+        <div class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 opacity-75">
+          <div class="flex items-center gap-6">
+            <span class="font-mono text-xs text-slate-500 w-20">ARCHIV</span>
+            <div>
+              <h4 class="font-serif-title text-lg text-slate-200">Jazz Open Stuttgart</h4>
+              <span class="text-xs text-[#8e9cae]">Internationales Jazzfestival</span>
+            </div>
+          </div>
+          <span id="txt-stagesFestLabel" class="text-xs font-mono text-slate-500">Festival</span>
+        </div>
+
+        <div class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 opacity-75">
+          <div class="flex items-center gap-6">
+            <span class="font-mono text-xs text-slate-500 w-20">ARCHIV</span>
+            <div>
+              <h4 class="font-serif-title text-lg text-slate-200">Alte Feuerwache Mannheim</h4>
+              <span class="text-xs text-[#8e9cae]">Heimspiel & Planet Ears Konzert</span>
+            </div>
+          </div>
+          <span id="txt-stagesConcertLabel" class="text-xs font-mono text-slate-500">Konzertabend</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EPK & DIALOGUE -->
+  <section id="epk" class="py-28 px-6 lg:px-12 bg-[#06080d] border-b border-white/[0.05]">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+      
+      <div class="lg:col-span-7 space-y-8">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-6 h-[1px] bg-[#c89b7b]"></span>
+            <span id="txt-epkHeader" class="text-xs font-mono uppercase tracking-[0.25em] text-[#c89b7b]">Veranstalter & Medien</span>
+          </div>
+          <h2 class="font-serif-title text-3xl sm:text-4xl text-[#f1f5f9] tracking-wide" id="txt-epkTitle">
+            PRESSE & VERANSTALTER
+          </h2>
+        </div>
+
+        <p class="text-sm text-[#94a3b8] leading-relaxed font-sans" id="txt-epkText">
+          Für Festivalleitungen, Spielstätten und Medienpartner: Stageplot, Technical Rider und 300-DPI-Pressefotografie.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <button onclick="notifyToast('Presse-Dossier ZIP geladen.')" class="p-5 rounded-xl bg-surface-glass border border-white/[0.06] hover:border-[#c89b7b]/40 transition text-left group">
+            <span id="txt-epkZipBadge" class="text-[10px] font-mono text-[#c89b7b] uppercase tracking-wider block mb-1">Archiv (ZIP)</span>
+            <h4 id="txt-epkZipTitle" class="font-serif-title text-sm text-white group-hover:text-[#c89b7b] transition">Pressepaket & Fotodateien</h4>
+            <p id="txt-epkZipDesc" class="text-xs text-[#8e9cae] mt-1 font-sans">300 DPI Pressefotos, Bandbiographie (DE/EN), Vektor-Logo</p>
+          </button>
+
+          <button onclick="notifyToast('Technical Rider PDF geladen.')" class="p-5 rounded-xl bg-surface-glass border border-white/[0.06] hover:border-[#c89b7b]/40 transition text-left group">
+            <span id="txt-epkPdfBadge" class="text-[10px] font-mono text-[#c89b7b] uppercase tracking-wider block mb-1">Dokument (PDF)</span>
+            <h4 id="txt-epkPdfTitle" class="font-serif-title text-sm text-white group-hover:text-[#c89b7b] transition">Technical Rider & Stageplot</h4>
+            <p id="txt-epkPdfDesc" class="text-xs text-[#8e9cae] mt-1 font-sans">Bühnenaufbau, Kanalbelegung (Oud, Drums, Bass, Gitarre, Klarinette)</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="lg:col-span-5 bg-surface-glass p-8 rounded-2xl border border-white/[0.06]" id="contact">
+        <span id="txt-contactHeader" class="text-[10px] font-mono uppercase tracking-[0.25em] text-[#c89b7b] block mb-1">Konzertanfragen & Dialog</span>
+        <h3 id="txt-contactTitle" class="font-serif-title text-2xl text-white tracking-wide mb-2">KONTAKT</h3>
+        <p id="txt-contactSubtitle" class="text-xs text-[#8e9cae] mb-6 font-sans">Direkte Abstimmung für Konzerte, Festivalkonzeptionen und Workshops.</p>
+
+        <form onsubmit="event.preventDefault(); notifyToast('Vielen Dank. Ihre Nachricht wurde übermittelt.'); this.reset();" class="space-y-4 text-xs">
+          <div>
+            <label id="txt-formLabelName" class="block font-mono text-[#8e9cae] uppercase mb-1">Name / Institution</label>
+            <input id="input-name" type="text" required placeholder="z. B. Festivalleitung / Spielstätte..." class="w-full bg-black/40 border border-white/10 rounded px-3 py-2 text-white focus:outline-none focus:border-[#c89b7b] transition font-sans">
+          </div>
+          <div>
+            <label id="txt-formLabelEmail" class="block font-mono text-[#8e9cae] uppercase mb-1">E-Mail</label>
+            <input id="input-email" type="email" required placeholder="ihre-adresse@domain.de" class="w-full bg-black/40 border border-white/10 rounded px-3 py-2 text-white focus:outline-none focus:border-[#c89b7b] transition font-sans">
+          </div>
+          <div>
+            <label id="txt-formLabelMessage" class="block font-mono text-[#8e9cae] uppercase mb-1">Mitteilung</label>
+            <textarea id="input-message" rows="3" required placeholder="Zeitraum, Wunschort, Rahmen..." class="w-full bg-black/40 border border-white/10 rounded px-3 py-2 text-white focus:outline-none focus:border-[#c89b7b] transition font-sans"></textarea>
+          </div>
+          <button type="submit" id="txt-formSend" class="w-full py-3 rounded bg-[#c89b7b] hover:bg-[#dfbfa8] text-[#06080d] font-semibold tracking-[0.15em] uppercase transition">
+            Anfrage übermitteln
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-16 px-6 lg:px-12 bg-[#040609] border-t border-white/[0.04] text-xs font-mono text-[#8e9cae]">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <div class="flex items-center gap-3">
+        <img src="./assets/images/pulse-project-logo.png" alt="Pulse Project" class="w-6 h-6 object-contain mix-blend-screen opacity-75">
+        <span class="font-serif-title tracking-widest text-white text-sm">PULSE PROJECT</span>
+        <span class="text-white/20">/</span>
+        <span id="txt-footerLocations">Damaskus • Rom • Mannheim</span>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <a href="https://instagram.com" target="_blank" class="hover:text-[#c89b7b] transition">Instagram</a>
+        <a href="https://youtube.com" target="_blank" class="hover:text-[#c89b7b] transition">YouTube</a>
+        <a href="https://spotify.com" target="_blank" class="hover:text-[#c89b7b] transition">Spotify</a>
+        <button onclick="toggleModal('impressum-dialog', true)" id="txt-footerImpressum" class="hover:text-white underline">Impressum & Datenschutz</button>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- FULLSCREEN LIGHTBOX MODAL FOR UNCLIPPED BAND PHOTOS & QUOTES -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl hidden items-center justify-center p-4 sm:p-8">
+    <button onclick="closeLightbox()" class="absolute top-6 right-6 text-slate-400 hover:text-white z-50 p-2">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    
+    <button onclick="prevLightbox()" class="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-3 z-50 rounded-full bg-white/5 hover:bg-white/15 transition">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+
+    <button onclick="nextLightbox()" class="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-3 z-50 rounded-full bg-white/5 hover:bg-white/15 transition">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+    </button>
+
+    <div class="max-w-6xl w-full max-h-[90vh] flex flex-col items-center justify-center">
+      <div class="max-h-[70vh] flex items-center justify-center overflow-hidden">
+        <img id="lightbox-img" src="" alt="" class="max-h-[70vh] max-w-full w-auto h-auto object-contain rounded-lg shadow-2xl">
+      </div>
+      <div class="mt-5 text-center max-w-3xl px-4">
+        <h4 id="lightbox-title" class="font-serif-title text-sm sm:text-base text-white tracking-wider"></h4>
+        <p id="lightbox-desc" class="font-quote text-base sm:text-xl text-[#dfbfa8] italic mt-2 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDITORIAL TOAST -->
+  <div id="editorial-toast" class="fixed bottom-6 right-6 z-50 bg-[#c89b7b] text-[#06080d] px-5 py-3 rounded font-medium text-xs shadow-2xl transition-all duration-300 opacity-0 translate-y-6 font-sans">
+    Benachrichtigung
+  </div>
+
+  <!-- IMPRESSUM DIALOG -->
+  <div id="impressum-dialog" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-6">
+    <div class="bg-[#0c1018] max-w-lg w-full rounded-xl border border-white/10 p-8 relative max-h-[85vh] overflow-y-auto">
+      <button onclick="toggleModal('impressum-dialog', false)" class="absolute top-6 right-6 text-slate-400 hover:text-white">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <h3 class="font-serif-title text-xl text-white mb-4">IMPRESSUM & DATENSCHUTZ</h3>
+      <div class="text-xs text-[#8e9cae] space-y-3 font-sans leading-relaxed">
+        <p><strong class="text-white">Angaben gemäß § 5 TMG:</strong><br>Pulse Project • Mannheim, Deutschland</p>
+        <p><strong class="text-white">Kontakt:</strong><br>E-Mail: contact@pulse-project.com (Platzhalter)</p>
+        <p><strong class="text-white">Urheberrecht:</strong><br>Sämtliche musikalische Werke, Bildwerke und Texte dieser Website unterliegen dem Urheberrechtsschutz.</p>
+      </div>
+      <div class="mt-6 pt-4 border-t border-white/10 text-right">
+        <button onclick="toggleModal('impressum-dialog', false)" class="px-4 py-1.5 rounded border border-white/20 text-xs text-white hover:bg-white/10 transition">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>
