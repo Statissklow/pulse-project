@@ -1,6 +1,6 @@
 # Pulse Project — Official Band Website
 
-> **Arabic Jazz-Rock Fusion • Damascus • Rome • Mannheim**  
+> **Arabic Jazz-Rock Fusion • Damascus • Rome • Berlin**  
 > Co-founded by Yazan Alsabbagh, Hesham Hamra, and Santino Scavelli.
 
 ---
