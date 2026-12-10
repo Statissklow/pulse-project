@@ -15,7 +15,7 @@ const i18n = {
     navContact: "DIALOG",
 
     // Hero
-    heroIntro: "Damaskus • Rom • Mannheim",
+    heroIntro: "Damaskus • Rom • Berlin",
     heroGenreTag: "Maqam • Jazz • Rock",
     heroScroll: "Entdecken",
     heroHeadline: "DIE HYPNOTISCHE KRAFT AUS MAQAM, JAZZ UND ROCK.",
@@ -25,7 +25,7 @@ const i18n = {
     albumRelease: "Release: Demnächst",
 
     // Manifesto
-    manifestoQuote: "»Musik kennt keine Grenzen, sondern nur Begegnungen. In jedem Takt suchen wir das Ungehörte zwischen Damaskus, Rom und Mannheim.«",
+    manifestoQuote: "»Musik kennt keine Grenzen, sondern nur Begegnungen. In jedem Takt suchen wir das Ungehörte zwischen Damaskus, Rom und Berlin.«",
     manifestoAuthor: "Pulse Project",
 
     // Encounter / Story
@@ -116,7 +116,7 @@ const i18n = {
     formSend: "Anfrage übermitteln",
 
     // Footer
-    footerLocations: "Damaskus • Rom • Mannheim",
+    footerLocations: "Damaskus • Rom • Berlin",
     footerImpressum: "Impressum & Datenschutz"
   },
   en: {
@@ -129,7 +129,7 @@ const i18n = {
     navContact: "DIALOGUE",
 
     // Hero
-    heroIntro: "Damascus • Rome • Mannheim",
+    heroIntro: "Damascus • Rome • Berlin",
     heroGenreTag: "Maqam • Jazz • Rock",
     heroScroll: "Discover",
     heroHeadline: "THE HYPNOTIC FORCE OF MAQAM, JAZZ AND ROCK.",
@@ -139,7 +139,7 @@ const i18n = {
     albumRelease: "Release: Coming Soon",
 
     // Manifesto
-    manifestoQuote: "»Music knows no borders, only encounters. In every bar we seek the unheard space between Damascus, Rome, and Mannheim.«",
+    manifestoQuote: "»Music knows no borders, only encounters. In every bar we seek the unheard space between Damascus, Rome, and Berlin.«",
     manifestoAuthor: "Pulse Project",
 
     // Encounter / Story
@@ -230,7 +230,7 @@ const i18n = {
     formSend: "Transmit Inquiry",
 
     // Footer
-    footerLocations: "Damascus • Rome • Mannheim",
+    footerLocations: "Damascus • Rome • Berlin",
     footerImpressum: "Legal & Privacy"
   }
 };
