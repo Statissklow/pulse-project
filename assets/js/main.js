@@ -237,7 +237,7 @@ const i18n = {
 
 let currentLang = localStorage.getItem('pulse_lang') || 'de';
 
-// 6 Curated Band Photos with Literary / Philosophical Quotes on Cultural Encounter
+// 3 Curated Band Photos with Literary / Philosophical Quotes on Cultural Encounter
 const galleryPhotos = [
   {
     src: './assets/images/band-gritty.jpg',
@@ -259,27 +259,6 @@ const galleryPhotos = [
     descDe: '»Das Zusammentreffen verschiedener Welten erweitert das Unsichtbare in uns: Erst in der Begegnung mit dem Anderen erwacht der Klang zu seiner wahren Tiefe.«',
     titleEn: 'Italo Calvino — Italian Writer & Thinker',
     descEn: '»The encounter between different worlds expands the invisible within us: only in meeting the other does sound awaken to its true depth.«'
-  },
-  {
-    src: './assets/images/band-bw-tracks.jpg',
-    titleDe: 'Umberto Eco — Italienischer Schriftsteller & Philosoph',
-    descDe: '»Begegnung bedeutet, den Reichtum des Anderen anzunehmen. Musik ist das einzige Idiom, das alle Grenzen ohne Übersetzung überwindet.«',
-    titleEn: 'Umberto Eco — Italian Writer & Philosopher',
-    descEn: '»Encounter means embracing the wealth of difference. Music is the universal idiom that transcends all borders without translation.«'
-  },
-  {
-    src: './assets/images/band-bw-sky.jpg',
-    titleDe: 'Kahlil Gibran — Stimme der Levante',
-    descDe: '»Musik ist die universelle Sprache des Geistes. Sie öffnet das Geheimnis des Lebens, stiftet Frieden und löst jeden Zwiespalt auf.«',
-    titleEn: 'Kahlil Gibran — Voice of the Levant',
-    descEn: '»Music is the universal language of the spirit. It unlocks the secret of life, fostering peace and dissolving every boundary.«'
-  },
-  {
-    src: './assets/images/band-bw-gravel.jpg',
-    titleDe: 'Willy Brandt — Friedensnobelpreisträger',
-    descDe: '»Der Dialog zwischen verschiedenen Kulturen ist kein Zugeständnis, sondern das lebensnotwendige Fundament für eine gemeinsame Zukunft.«',
-    titleEn: 'Willy Brandt — Nobel Peace Laureate',
-    descEn: '»Dialogue between different cultures is not a concession, but the vital foundation for a shared human future.«'
   }
 ];
 
