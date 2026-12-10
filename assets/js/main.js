@@ -429,22 +429,79 @@ function toggleModal(id, show) {
   }
 }
 
-// Reveal navbar logo gently once scrolled past the centered Hero logo
-function updateNavBrandVisibility() {
+// Scroll-driven effects: navbar brand fade-in, hairline progress bar, and subtle geometric parallax
+function updateScrollEffects() {
+  const scrollY = window.scrollY;
+
+  // 1. Navbar brand reveal
   const navBrand = document.getElementById('nav-brand');
-  if (!navBrand) return;
-  if (window.scrollY > 260) {
-    navBrand.classList.remove('opacity-0', '-translate-y-1', 'pointer-events-none');
-    navBrand.classList.add('opacity-100', 'translate-y-0');
-  } else {
-    navBrand.classList.add('opacity-0', '-translate-y-1', 'pointer-events-none');
-    navBrand.classList.remove('opacity-100', 'translate-y-0');
+  if (navBrand) {
+    if (scrollY > 260) {
+      navBrand.classList.remove('opacity-0', '-translate-y-1', 'pointer-events-none');
+      navBrand.classList.add('opacity-100', 'translate-y-0');
+    } else {
+      navBrand.classList.add('opacity-0', '-translate-y-1', 'pointer-events-none');
+      navBrand.classList.remove('opacity-100', 'translate-y-0');
+    }
+  }
+
+  // 2. Hairline reading progress bar
+  const progressEl = document.getElementById('scroll-progress');
+  if (progressEl) {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+    progressEl.style.width = `${pct}%`;
+  }
+
+  // 3. Subtle mystical geometric parallax & slow drift
+  const geoTop = document.getElementById('geo-top');
+  const geoBottom = document.getElementById('geo-bottom');
+  if (geoTop) {
+    geoTop.style.transform = `translate3d(0, ${scrollY * -0.06}px, 0) rotate(${scrollY * 0.015}deg)`;
+  }
+  if (geoBottom) {
+    geoBottom.style.transform = `translate3d(0, ${scrollY * 0.05}px, 0) rotate(${scrollY * -0.012}deg)`;
   }
 }
 
-window.addEventListener('scroll', updateNavBrandVisibility, { passive: true });
+let scrollTicking = false;
+window.addEventListener('scroll', () => {
+  if (!scrollTicking) {
+    window.requestAnimationFrame(() => {
+      updateScrollEffects();
+      scrollTicking = false;
+    });
+    scrollTicking = true;
+  }
+}, { passive: true });
+
+// IntersectionObserver for smooth cinematic scroll reveals
+function initScrollAnimations() {
+  const revealEls = document.querySelectorAll('.reveal, .reveal-scale');
+  if (!revealEls.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -45px 0px'
+  });
+
+  revealEls.forEach(el => observer.observe(el));
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   setLanguage(currentLang);
-  updateNavBrandVisibility();
+  updateScrollEffects();
+  initScrollAnimations();
 });

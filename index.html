@@ -19,15 +19,15 @@
 </head>
 <body class="bg-[#06080d] text-[#e2e8f0] antialiased selection:bg-[#c89b7b] selection:text-black">
 
-  <!-- MYSTICAL SOFTLY BLURRED GEOMETRIC WATERMARKS -->
+  <!-- MYSTICAL SOFTLY BLURRED GEOMETRIC WATERMARKS (WITH SUBTLE SCROLL PARALLAX) -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden mystic-geo-ambient">
-    <svg class="absolute top-12 right-[-12%] w-[640px] h-[640px] stroke-[#c89b7b] fill-none stroke-[0.6]" viewBox="0 0 100 100">
+    <svg id="geo-top" class="parallax-geo absolute top-12 right-[-12%] w-[640px] h-[640px] stroke-[#c89b7b] fill-none stroke-[0.6]" viewBox="0 0 100 100">
       <circle cx="50" cy="50" r="45" />
       <polygon points="50,5 95,50 50,95 5,50" />
       <polygon points="18,18 82,18 82,82 18,82" />
       <circle cx="50" cy="50" r="28" />
     </svg>
-    <svg class="absolute bottom-16 left-[-10%] w-[540px] h-[540px] stroke-[#a65d44] fill-none stroke-[0.6]" viewBox="0 0 100 100">
+    <svg id="geo-bottom" class="parallax-geo absolute bottom-16 left-[-10%] w-[540px] h-[540px] stroke-[#a65d44] fill-none stroke-[0.6]" viewBox="0 0 100 100">
       <circle cx="50" cy="50" r="40" />
       <polygon points="50,10 85,50 50,90 15,50" />
       <polygon points="22,22 78,22 78,78 22,78" />
@@ -45,7 +45,7 @@
         <span class="font-serif-title text-base sm:text-lg tracking-[0.25em] text-[#f1f5f9] group-hover:text-[#c89b7b] transition-colors">PULSE PROJECT</span>
       </a>
 
-      <!-- EDITORIAL LINKS (Ordered to match the new dramaturgy) -->
+      <!-- EDITORIAL LINKS -->
       <nav class="hidden md:flex items-center gap-8 text-[11px] font-medium tracking-[0.2em] text-[#94a3b8]">
         <a href="#album" id="txt-navMusic" class="hover:text-[#c89b7b] transition-colors">KLANG & ALBUM</a>
         <a href="#video" id="txt-navVideos" class="hover:text-[#c89b7b] transition-colors">VISUALS</a>
@@ -68,12 +68,14 @@
       </div>
 
     </div>
+    <!-- Subtle hairline scroll progress bar -->
+    <div id="scroll-progress" class="absolute bottom-0 left-0 h-[1px] bg-gradient-to-r from-[#a65d44] via-[#c89b7b] to-[#dfbfa8] w-0 transition-[width] duration-75"></div>
   </header>
 
   <!-- 1. HERO SECTION: PURE ICONIC PRESENCE (LOGO FIRST, MYSTICAL & TIMELESS) -->
   <section id="hero" class="relative z-10 min-h-[86vh] flex flex-col items-center justify-between pt-20 pb-14 px-6 lg:px-12 bg-nocturne border-b border-white/[0.05] overflow-hidden">
     
-    <!-- Centered Mystical Blurred Geometric Halo behind Logo -->
+    <!-- Centered Mystical Blurred Geometric Halo behind Logo (slowly rotating) -->
     <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
       <div class="w-[460px] h-[460px] sm:w-[620px] sm:h-[620px] rounded-full bg-[#c89b7b]/[0.035] blur-3xl absolute"></div>
       <svg class="w-[420px] h-[420px] sm:w-[580px] sm:h-[580px] stroke-[#c89b7b] fill-none stroke-[0.45] mystic-geo-hero" viewBox="0 0 100 100">
@@ -92,15 +94,15 @@
     <!-- CENTERPIECE: LOGO, BRAND NAME & ORIGINS -->
     <div class="relative z-10 flex flex-col items-center text-center max-w-3xl mx-auto">
       
-      <div class="mb-8 sm:mb-10">
+      <div class="mb-8 sm:mb-10 hero-enter">
         <img src="./assets/images/pulse-project-logo.png" alt="Pulse Project Logo" class="w-36 h-36 sm:w-44 sm:h-44 lg:w-52 lg:h-52 object-contain mix-blend-screen drop-shadow-[0_0_35px_rgba(200,155,123,0.12)]">
       </div>
 
-      <span class="font-serif-title text-2xl sm:text-4xl lg:text-[2.75rem] tracking-[0.36em] text-[#f8fafc] font-normal pl-[0.36em]">
+      <span class="hero-enter hero-enter-delay-1 font-serif-title text-2xl sm:text-4xl lg:text-[2.75rem] tracking-[0.36em] text-[#f8fafc] font-normal pl-[0.36em]">
         PULSE PROJECT
       </span>
 
-      <div class="mt-6 flex items-center justify-center gap-4">
+      <div class="mt-6 flex items-center justify-center gap-4 hero-enter hero-enter-delay-2">
         <span class="w-8 sm:w-12 h-[1px] bg-[#c89b7b]/50"></span>
         <span id="txt-heroIntro" class="text-[11px] sm:text-xs font-mono uppercase tracking-[0.32em] text-[#c89b7b]">
           Damaskus • Rom • Mannheim
@@ -108,15 +110,15 @@
         <span class="w-8 sm:w-12 h-[1px] bg-[#c89b7b]/50"></span>
       </div>
 
-      <p id="txt-heroGenreTag" class="mt-5 text-xs sm:text-sm font-quote italic tracking-[0.22em] text-[#94a3b8] uppercase">
+      <p id="txt-heroGenreTag" class="mt-5 text-xs sm:text-sm font-quote italic tracking-[0.22em] text-[#94a3b8] uppercase hero-enter hero-enter-delay-3">
         Maqam • Jazz • Rock
       </p>
 
     </div>
 
-    <!-- SUBTLE SCROLL CUE -->
-    <div class="relative z-10 pt-14 flex flex-col items-center">
-      <a href="#intro" class="group flex flex-col items-center gap-3 text-[#8e9cae] hover:text-[#c89b7b] transition-colors">
+    <!-- SUBTLE SCROLL CUE (Points directly to Music / Album) -->
+    <div class="relative z-10 pt-14 flex flex-col items-center hero-enter hero-enter-delay-4">
+      <a href="#album" class="group flex flex-col items-center gap-3 text-[#8e9cae] hover:text-[#c89b7b] transition-colors">
         <span id="txt-heroScroll" class="text-[10px] font-mono uppercase tracking-[0.3em]">Entdecken</span>
         <span class="w-[1px] h-10 bg-gradient-to-b from-[#c89b7b]/70 to-transparent scroll-line-pulse"></span>
       </a>
@@ -124,68 +126,11 @@
 
   </section>
 
-  <!-- 2. INTRO & MANIFESTO: THE ESSENCE IN WORDS -->
-  <section id="intro" class="relative z-10 py-28 sm:py-36 px-6 lg:px-12 border-b border-white/[0.05] bg-[#070a10]/85">
-    <div class="max-w-5xl mx-auto text-center space-y-12">
-      
-      <!-- PRIMARY STATEMENT -->
-      <div class="space-y-6 max-w-4xl mx-auto">
-        <h1 id="txt-heroHeadline" class="font-serif-title text-2xl sm:text-4xl lg:text-[2.7rem] text-[#f8fafc] leading-[1.28] font-normal tracking-wide">
-          DIE HYPNOTISCHE KRAFT AUS MAQAM, JAZZ UND ROCK.
-        </h1>
-
-        <p id="txt-heroSubline" class="text-[#94a3b8] text-base sm:text-lg font-light leading-relaxed max-w-2xl mx-auto font-sans">
-          Pulse Project verbindet traditionelle arabische Maqamat mit der rhythmischen Wucht, Reibung und Virtuosität von zeitgenössischem Jazz und Progressive Rock.
-        </p>
-      </div>
-
-      <!-- SUBTLE ARCH DIVIDER -->
-      <div class="flex justify-center py-2">
-        <svg class="w-10 h-10 stroke-[#c89b7b]/40 fill-none stroke-[1]" viewBox="0 0 100 100">
-          <path d="M20,90 L20,50 C20,20 50,10 50,10 C50,10 80,20 80,50 L80,90" />
-          <path d="M35,90 L35,55 C35,35 50,30 50,30 C50,30 65,35 65,55 L65,90" />
-        </svg>
-      </div>
-
-      <!-- MANIFESTO QUOTE -->
-      <div class="space-y-6">
-        <blockquote class="font-quote text-2xl sm:text-3xl lg:text-[2.1rem] text-[#f1f5f9] font-light leading-relaxed italic max-w-4xl mx-auto" id="txt-manifestoQuote">
-          »Musik kennt keine Grenzen, sondern nur Begegnungen. In jedem Takt suchen wir das Ungehörte zwischen Damaskus, Rom und Mannheim.«
-        </blockquote>
-        
-        <p class="text-xs font-mono tracking-[0.25em] text-[#c89b7b] uppercase" id="txt-manifestoAuthor">
-          Pulse Project
-        </p>
-      </div>
-
-      <!-- PRESTIGE STAGES -->
-      <div class="pt-10 border-t border-white/[0.06] flex flex-wrap justify-center items-center gap-x-8 gap-y-4 text-xs font-mono text-[#8e9cae]">
-        <span class="flex items-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#c89b7b]"></span>
-          Elbphilharmonie Hamburg
-        </span>
-        <span class="flex items-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#c89b7b]"></span>
-          Jazz Open Stuttgart
-        </span>
-        <span class="flex items-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#c89b7b]"></span>
-          Alte Feuerwache Mannheim
-        </span>
-        <span class="flex items-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#c89b7b]"></span>
-          Völklinger Hütten Jazz
-        </span>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- 3. SOUND & ALBUM SHOWCASE: STRAIGHT TO THE MUSIC -->
-  <section id="album" class="relative z-10 py-28 px-6 lg:px-12 border-b border-white/[0.05] bg-[#06080d]/85">
+  <!-- 2. SOUND & ALBUM SHOWCASE: STRAIGHT TO THE MUSIC RIGHT AFTER THE LOGO -->
+  <section id="album" class="relative z-10 py-28 px-6 lg:px-12 border-b border-white/[0.05] bg-[#070a10]/85">
     <div class="max-w-7xl mx-auto space-y-16">
       
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
         <div>
           <div class="flex items-center gap-3 mb-2">
             <span class="w-6 h-[1px] bg-[#c89b7b]"></span>
@@ -203,10 +148,10 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
         <!-- ALBUM SLEEVE & ARTWORK (With Fellowship & Release Status) -->
-        <div class="lg:col-span-5">
+        <div class="lg:col-span-5 reveal-scale reveal-delay-1">
           <div class="relative group">
             <div class="aspect-square rounded-xl overflow-hidden border border-white/[0.08] shadow-2xl relative z-10 bg-black">
-              <img src="./assets/images/cover-1-amber-arch.jpg" alt="Debut Album Cover" class="w-full h-full object-cover">
+              <img src="./assets/images/cover-1-amber-arch.jpg" alt="Debut Album Cover" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]">
               <div class="absolute inset-0 bg-gradient-to-t from-[#06080d]/95 via-transparent to-transparent flex items-end p-6">
                 <div class="w-full flex items-end justify-between gap-4">
                   <div>
@@ -223,7 +168,7 @@
         </div>
 
         <!-- REFINED AUDIO INTERFACE WITH PLAY CONTROL & EQUALIZER -->
-        <div class="lg:col-span-7 bg-surface-glass p-6 sm:p-8 rounded-2xl border border-white/[0.06] space-y-6">
+        <div class="lg:col-span-7 bg-surface-glass p-6 sm:p-8 rounded-2xl border border-white/[0.06] space-y-6 reveal reveal-delay-2">
           
           <div class="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-6">
             <div class="flex items-center gap-4">
@@ -294,11 +239,68 @@
     </div>
   </section>
 
+  <!-- 3. INTRO & MANIFESTO: THE ESSENCE IN WORDS -->
+  <section id="intro" class="relative z-10 py-28 sm:py-36 px-6 lg:px-12 border-b border-white/[0.05] bg-[#06080d]/85">
+    <div class="max-w-5xl mx-auto text-center space-y-12">
+      
+      <!-- PRIMARY STATEMENT -->
+      <div class="space-y-6 max-w-4xl mx-auto reveal">
+        <h1 id="txt-heroHeadline" class="font-serif-title text-2xl sm:text-4xl lg:text-[2.7rem] text-[#f8fafc] leading-[1.28] font-normal tracking-wide">
+          DIE HYPNOTISCHE KRAFT AUS MAQAM, JAZZ UND ROCK.
+        </h1>
+
+        <p id="txt-heroSubline" class="text-[#94a3b8] text-base sm:text-lg font-light leading-relaxed max-w-2xl mx-auto font-sans">
+          Pulse Project verbindet traditionelle arabische Maqamat mit der rhythmischen Wucht, Reibung und Virtuosität von zeitgenössischem Jazz und Progressive Rock.
+        </p>
+      </div>
+
+      <!-- SUBTLE ARCH DIVIDER -->
+      <div class="flex justify-center py-2 reveal reveal-delay-1">
+        <svg class="w-10 h-10 stroke-[#c89b7b]/40 fill-none stroke-[1]" viewBox="0 0 100 100">
+          <path d="M20,90 L20,50 C20,20 50,10 50,10 C50,10 80,20 80,50 L80,90" />
+          <path d="M35,90 L35,55 C35,35 50,30 50,30 C50,30 65,35 65,55 L65,90" />
+        </svg>
+      </div>
+
+      <!-- MANIFESTO QUOTE -->
+      <div class="space-y-6 reveal reveal-delay-2">
+        <blockquote class="font-quote text-2xl sm:text-3xl lg:text-[2.1rem] text-[#f1f5f9] font-light leading-relaxed italic max-w-4xl mx-auto" id="txt-manifestoQuote">
+          »Musik kennt keine Grenzen, sondern nur Begegnungen. In jedem Takt suchen wir das Ungehörte zwischen Damaskus, Rom und Mannheim.«
+        </blockquote>
+        
+        <p class="text-xs font-mono tracking-[0.25em] text-[#c89b7b] uppercase" id="txt-manifestoAuthor">
+          Pulse Project
+        </p>
+      </div>
+
+      <!-- PRESTIGE STAGES -->
+      <div class="pt-10 border-t border-white/[0.06] flex flex-wrap justify-center items-center gap-x-8 gap-y-4 text-xs font-mono text-[#8e9cae] reveal reveal-delay-3">
+        <span class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#c89b7b]"></span>
+          Elbphilharmonie Hamburg
+        </span>
+        <span class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#c89b7b]"></span>
+          Jazz Open Stuttgart
+        </span>
+        <span class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#c89b7b]"></span>
+          Alte Feuerwache Mannheim
+        </span>
+        <span class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#c89b7b]"></span>
+          Völklinger Hütten Jazz
+        </span>
+      </div>
+
+    </div>
+  </section>
+
   <!-- 4. MOVING IMAGE / CINEMATIC VIDEO STAGE -->
   <section id="video" class="relative z-10 py-28 px-6 lg:px-12 border-b border-white/[0.05] bg-[#070a10]/85">
     <div class="max-w-7xl mx-auto space-y-12">
       
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between reveal">
         <div>
           <div class="flex items-center gap-3 mb-2">
             <span class="w-6 h-[1px] bg-[#c89b7b]"></span>
@@ -311,9 +313,9 @@
         <span class="text-xs font-mono text-[#8e9cae]" id="txt-videoSubtitle">Live-Performance in 4K</span>
       </div>
 
-      <div class="rounded-2xl overflow-hidden border border-white/[0.08] shadow-2xl relative group bg-black cursor-pointer" onclick="notifyToast('Konzertfilm wird geladen.')">
+      <div class="rounded-2xl overflow-hidden border border-white/[0.08] shadow-2xl relative group bg-black cursor-pointer reveal-scale reveal-delay-1" onclick="notifyToast('Konzertfilm wird geladen.')">
         <div class="aspect-[21/9] sm:aspect-video w-full relative">
-          <img src="./assets/images/band-gritty.jpg" alt="Pulse Project Film" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition duration-700">
+          <img src="./assets/images/band-gritty.jpg" alt="Pulse Project Film" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-[1.02] transition duration-700">
           <div class="absolute inset-0 bg-gradient-to-t from-[#06080d] via-black/30 to-transparent"></div>
           
           <div class="absolute inset-0 flex items-center justify-center">
@@ -340,7 +342,7 @@
     <div class="max-w-7xl mx-auto space-y-24">
       
       <!-- EDITORIAL BIOGRAPHY -->
-      <div class="max-w-4xl mx-auto text-center space-y-6">
+      <div class="max-w-4xl mx-auto text-center space-y-6 reveal">
         <div class="flex items-center justify-center gap-3">
           <span class="w-6 h-[1px] bg-[#c89b7b]"></span>
           <span id="txt-sectionOrigins" class="text-xs font-mono uppercase tracking-[0.25em] text-[#c89b7b]">Gründung & Klangidentität</span>
@@ -367,13 +369,13 @@
 
       <!-- VISUAL ARCHIVE: 3 CURATED BAND PHOTOS WITH LITERARY QUOTES ON CULTURAL ENCOUNTER -->
       <div class="space-y-12">
-        <div class="flex items-center justify-between border-b border-white/[0.06] pb-4">
+        <div class="flex items-center justify-between border-b border-white/[0.06] pb-4 reveal">
           <h3 id="txt-sectionGalleryTitle" class="font-serif-title text-xl text-[#f1f5f9] tracking-wider">VISUELLES ARCHIV</h3>
           <span id="txt-sectionGalleryHint" class="text-xs font-mono text-[#8e9cae]">Klick auf ein Bild für Vollbildansicht</span>
         </div>
 
         <!-- 1. FEATURED HERO PHOTO: BAND GRITTY (GOETHE QUOTE) -->
-        <div class="bg-surface-glass p-4 sm:p-6 rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 group">
+        <div class="bg-surface-glass p-4 sm:p-6 rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 group reveal-scale">
           <div class="relative overflow-hidden rounded-xl cursor-pointer" onclick="openLightbox(0)">
             <img src="./assets/images/band-gritty.jpg" alt="Pulse Project — Ensemble Porträt" class="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-[1.01]">
             <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
@@ -394,7 +396,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
           
           <!-- PHOTO 1: NATURE (ADONIS QUOTE) -->
-          <div class="bg-surface-glass p-4 sm:p-5 rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 group flex flex-col justify-between">
+          <div class="bg-surface-glass p-4 sm:p-5 rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 group flex flex-col justify-between reveal-scale reveal-delay-1">
             <div>
               <div class="relative overflow-hidden rounded-xl cursor-pointer" onclick="openLightbox(1)">
                 <img src="./assets/images/band-nature.jpg" alt="Pulse Project — Organische Klangwelten" class="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-[1.01]">
@@ -413,7 +415,7 @@
           </div>
 
           <!-- PHOTO 2: INDUSTRIAL (ITALO CALVINO QUOTE) -->
-          <div class="bg-surface-glass p-4 sm:p-5 rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 group flex flex-col justify-between">
+          <div class="bg-surface-glass p-4 sm:p-5 rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 group flex flex-col justify-between reveal-scale reveal-delay-2">
             <div>
               <div class="relative overflow-hidden rounded-xl cursor-pointer" onclick="openLightbox(2)">
                 <img src="./assets/images/band-industrial.jpg" alt="Pulse Project — Industriekulisse Quadratestadt" class="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-[1.01]">
@@ -436,7 +438,7 @@
 
       <!-- DAS QUINTETT: 5 CLEAN MUSICIAN PROFILES -->
       <div class="space-y-12">
-        <div class="flex items-center justify-between border-b border-white/[0.06] pb-4">
+        <div class="flex items-center justify-between border-b border-white/[0.06] pb-4 reveal">
           <div>
             <h3 id="txt-sectionQuintetTitle" class="font-serif-title text-xl text-[#f1f5f9] tracking-wider">DAS QUINTETT</h3>
             <p id="txt-sectionQuintetSub" class="text-xs text-[#8e9cae] mt-0.5">Fünf Musiker, drei Wurzeln, ein unverwechselbarer Puls</p>
@@ -448,7 +450,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           
           <!-- 1: YAZAN ALSABBAGH -->
-          <div class="bg-surface-glass rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 overflow-hidden flex flex-col group">
+          <div class="bg-surface-glass rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 overflow-hidden flex flex-col group reveal reveal-delay-1">
             <div class="relative aspect-[3/4] overflow-hidden bg-black/60 border-b border-white/[0.06]">
               <img src="./assets/images/members/yazan.jpg" alt="Yazan Alsabbagh" class="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 group-hover:grayscale-0 transition duration-700">
               <div class="absolute inset-0 bg-gradient-to-t from-[#0c1018] via-transparent to-transparent opacity-80"></div>
@@ -469,7 +471,7 @@
           </div>
 
           <!-- 2: HESHAM HAMRA -->
-          <div class="bg-surface-glass rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 overflow-hidden flex flex-col group">
+          <div class="bg-surface-glass rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 overflow-hidden flex flex-col group reveal reveal-delay-2">
             <div class="relative aspect-[3/4] overflow-hidden bg-black/60 border-b border-white/[0.06]">
               <img src="./assets/images/members/hesham.jpg" alt="Hesham Hamra" class="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 group-hover:grayscale-0 transition duration-700">
               <div class="absolute inset-0 bg-gradient-to-t from-[#0c1018] via-transparent to-transparent opacity-80"></div>
@@ -490,7 +492,7 @@
           </div>
 
           <!-- 3: SANTINO SCAVELLI (MINIMALLY ZOOMED IN SCALE) -->
-          <div class="bg-surface-glass rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 overflow-hidden flex flex-col group">
+          <div class="bg-surface-glass rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 overflow-hidden flex flex-col group reveal reveal-delay-3">
             <div class="relative aspect-[3/4] overflow-hidden bg-black/60 border-b border-white/[0.06]">
               <img src="./assets/images/members/santino.jpg" alt="Santino Scavelli" class="w-full h-full object-cover object-top filter grayscale contrast-105 scale-[1.09] origin-top group-hover:scale-[1.14] group-hover:grayscale-0 transition duration-700">
               <div class="absolute inset-0 bg-gradient-to-t from-[#0c1018] via-transparent to-transparent opacity-80"></div>
@@ -516,7 +518,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           
           <!-- 4: SIMON ZAUELS -->
-          <div class="bg-surface-glass rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 overflow-hidden flex flex-col group">
+          <div class="bg-surface-glass rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 overflow-hidden flex flex-col group reveal reveal-delay-1">
             <div class="relative aspect-[3/4] overflow-hidden bg-black/60 border-b border-white/[0.06]">
               <img src="./assets/images/members/simon.jpg" alt="Simon Zauels" class="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 group-hover:grayscale-0 transition duration-700">
               <div class="absolute inset-0 bg-gradient-to-t from-[#0c1018] via-transparent to-transparent opacity-80"></div>
@@ -537,7 +539,7 @@
           </div>
 
           <!-- 5: JULIUS IMHÄUSER -->
-          <div class="bg-surface-glass rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 overflow-hidden flex flex-col group">
+          <div class="bg-surface-glass rounded-2xl border border-white/[0.06] hover:border-[#c89b7b]/40 transition duration-300 overflow-hidden flex flex-col group reveal reveal-delay-2">
             <div class="relative aspect-[3/4] overflow-hidden bg-black/60 border-b border-white/[0.06]">
               <img src="./assets/images/members/julius.jpg" alt="Julius Imhäuser" class="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 group-hover:grayscale-0 transition duration-700">
               <div class="absolute inset-0 bg-gradient-to-t from-[#0c1018] via-transparent to-transparent opacity-80"></div>
@@ -567,7 +569,7 @@
   <section id="stages" class="relative z-10 py-28 px-6 lg:px-12 border-b border-white/[0.05] bg-[#070a10]/85">
     <div class="max-w-7xl mx-auto space-y-12">
       
-      <div class="flex items-center justify-between">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 reveal">
         <div>
           <div class="flex items-center gap-3 mb-2">
             <span class="w-6 h-[1px] bg-[#c89b7b]"></span>
@@ -582,7 +584,7 @@
 
       <div class="divide-y divide-white/[0.06] border-y border-white/[0.06]">
         
-        <div class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 reveal reveal-delay-1">
           <div class="flex items-center gap-6">
             <span id="txt-stagesSeason" class="font-mono text-xs text-[#c89b7b] w-20">2025 / 2026</span>
             <div>
@@ -593,7 +595,7 @@
           <a href="#contact" id="txt-stagesInquire" class="text-xs font-mono text-[#c89b7b] hover:underline">Anfragen für Spielzeit →</a>
         </div>
 
-        <div class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 opacity-75">
+        <div class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 opacity-75 reveal reveal-delay-2">
           <div class="flex items-center gap-6">
             <span class="font-mono text-xs text-slate-500 w-20">ARCHIV</span>
             <div>
@@ -604,7 +606,7 @@
           <span id="txt-stagesSoldOut" class="text-xs font-mono text-slate-500">Ausverkauft</span>
         </div>
 
-        <div class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 opacity-75">
+        <div class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 opacity-75 reveal reveal-delay-3">
           <div class="flex items-center gap-6">
             <span class="font-mono text-xs text-slate-500 w-20">ARCHIV</span>
             <div>
@@ -615,7 +617,7 @@
           <span id="txt-stagesFestLabel" class="text-xs font-mono text-slate-500">Festival</span>
         </div>
 
-        <div class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 opacity-75">
+        <div class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 opacity-75 reveal reveal-delay-4">
           <div class="flex items-center gap-6">
             <span class="font-mono text-xs text-slate-500 w-20">ARCHIV</span>
             <div>
@@ -635,7 +637,7 @@
   <section id="epk" class="relative z-10 py-28 px-6 lg:px-12 bg-[#06080d]/85 border-b border-white/[0.05]">
     <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
       
-      <div class="lg:col-span-7 space-y-8">
+      <div class="lg:col-span-7 space-y-8 reveal">
         <div>
           <div class="flex items-center gap-3 mb-2">
             <span class="w-6 h-[1px] bg-[#c89b7b]"></span>
@@ -666,7 +668,7 @@
       </div>
 
       <!-- CONTACT -->
-      <div class="lg:col-span-5 bg-surface-glass p-8 rounded-2xl border border-white/[0.06]" id="contact">
+      <div class="lg:col-span-5 bg-surface-glass p-8 rounded-2xl border border-white/[0.06] reveal reveal-delay-2" id="contact">
         <span id="txt-contactHeader" class="text-[10px] font-mono uppercase tracking-[0.25em] text-[#c89b7b] block mb-1">Konzertanfragen & Dialog</span>
         <h3 id="txt-contactTitle" class="font-serif-title text-2xl text-white tracking-wide mb-2">KONTAKT</h3>
         <p id="txt-contactSubtitle" class="text-xs text-[#8e9cae] mb-6 font-sans">Direkte Abstimmung für Konzerte, Festivalkonzeptionen und Workshops.</p>
