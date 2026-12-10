@@ -16,16 +16,13 @@ const i18n = {
 
     // Hero
     heroIntro: "Damaskus • Rom • Mannheim",
+    heroGenreTag: "Maqam • Jazz • Rock",
+    heroScroll: "Entdecken",
     heroHeadline: "DIE HYPNOTISCHE KRAFT AUS MAQAM, JAZZ UND ROCK.",
     heroSubline: "Pulse Project verbindet traditionelle arabische Maqamat mit der rhythmischen Wucht, Reibung und Virtuosität von zeitgenössischem Jazz und Progressive Rock.",
-    heroBtnDiscover: "Das Album",
-    heroBtnAbout: "Über die Band",
-    heroAudioTitle: "Byat on Fire — Live Session Preview",
-    heroAudioDesc: "Arabischer Maqam trifft auf druckvollen Jazz-Rock Groove",
     albumBadge: "Debüt-Album • In Produktion",
     albumSponsorship: "Gefördert durch Kulturstipendium 2024/2025",
     albumRelease: "Release: Demnächst",
-    albumTracklistLink: "Tracklist & Klangprobe →",
 
     // Manifesto
     manifestoQuote: "»Musik kennt keine Grenzen, sondern nur Begegnungen. In jedem Takt suchen wir das Ungehörte zwischen Damaskus, Rom und Mannheim.«",
@@ -133,16 +130,13 @@ const i18n = {
 
     // Hero
     heroIntro: "Damascus • Rome • Mannheim",
+    heroGenreTag: "Maqam • Jazz • Rock",
+    heroScroll: "Discover",
     heroHeadline: "THE HYPNOTIC FORCE OF MAQAM, JAZZ AND ROCK.",
     heroSubline: "Pulse Project fuses traditional Arabic Maqam melodies with the rhythmic drive, friction, and virtuosic energy of contemporary jazz and progressive rock.",
-    heroBtnDiscover: "The Album",
-    heroBtnAbout: "About the Band",
-    heroAudioTitle: "Byat on Fire — Live Session Preview",
-    heroAudioDesc: "Arabic Maqam meets Heavy Jazz-Rock Groove",
     albumBadge: "Debut Album • In Production",
     albumSponsorship: "Supported by Fellowship Grant 2024/2025",
     albumRelease: "Release: Coming Soon",
-    albumTracklistLink: "Tracklist & Audio Preview →",
 
     // Manifesto
     manifestoQuote: "»Music knows no borders, only encounters. In every bar we seek the unheard space between Damascus, Rome, and Mannheim.«",
@@ -456,6 +450,22 @@ function toggleModal(id, show) {
   }
 }
 
+// Reveal navbar logo gently once scrolled past the centered Hero logo
+function updateNavBrandVisibility() {
+  const navBrand = document.getElementById('nav-brand');
+  if (!navBrand) return;
+  if (window.scrollY > 260) {
+    navBrand.classList.remove('opacity-0', '-translate-y-1', 'pointer-events-none');
+    navBrand.classList.add('opacity-100', 'translate-y-0');
+  } else {
+    navBrand.classList.add('opacity-0', '-translate-y-1', 'pointer-events-none');
+    navBrand.classList.remove('opacity-100', 'translate-y-0');
+  }
+}
+
+window.addEventListener('scroll', updateNavBrandVisibility, { passive: true });
+
 document.addEventListener('DOMContentLoaded', () => {
   setLanguage(currentLang);
+  updateNavBrandVisibility();
 });
